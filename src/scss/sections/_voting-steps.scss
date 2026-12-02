@@ -1,0 +1,126 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+@use '../components/button';
+.voting-steps {
+    background-color: $color-white;
+    color: $color-black;
+    &__inner {
+        padding-top: fluid(90px, 94.4px);
+        padding-bottom: calc(77.5px + 120px - #{ fluid(77.5px, 120px) });
+    }
+    &__list {
+        display: grid;
+        gap: 91px;
+        list-style: none;
+        padding-left: fluid(0px, 100px);
+    }
+}
+
+.step {
+    --step-number-width: 61.3px;
+    --step-number-height: 61.3px;
+    position: relative;
+    scroll-margin-top: 120px;
+    @include media-up($breakpoint-lg) {
+        --step-number-width: #{fluid(61.3px, 82.1px, $breakpoint-lg, $design-desktop)};
+        --step-number-height: #{fluid(61.3px, 77.92px, $breakpoint-lg, $design-desktop)};
+        display: grid;
+        grid-template-columns: minmax(0, 40fr) minmax(0, 60fr);
+        column-gap: 52px;
+        padding-left: fluid(61.3px, 92.1px, $breakpoint-lg, $design-desktop);
+        padding-right: fluid( 100px, 42px, $breakpoint-lg, $design-desktop);
+    }
+    &__visual {
+        position: relative;
+        padding-inline-end: 34px;
+        &::before {
+            position: absolute;
+            content: '';
+            inset: calc(var(--step-number-height) / 2) 0 14px calc(var(--step-number-width) / 2);
+            border: 2px solid $color-blue;
+            border-width: 2px 2px 0 0;
+            border-start-end-radius: 40px;
+        }
+        &::after {
+            position: absolute;
+            content: '';
+            right: -8.5px;
+            bottom: 5px;
+            width: 19.5px;
+            aspect-ratio: 1;
+            border-radius: 50%;
+            background-color: $color-blue;
+        }
+        @include media-up($breakpoint-lg) {
+            position: static;
+            padding-inline-end: 0;
+            &::before {
+                bottom: auto;
+                height: 96px;
+            }
+            &::after {
+                top: calc(var(--step-number-height) / 2 + 87px);
+                bottom: auto;
+            }
+        }
+    }
+    &__number {
+        position: relative;
+        display: grid;
+        place-items: center;
+        width: var(--step-number-width);
+        height: var(--step-number-height);
+        border: 2px solid $color-blue;
+        border-radius: 50%;
+        background-color: $color-white;
+        box-shadow: 10px 10px $color-blue;
+        color: $color-blue;
+        font-family: 'Roboto Mono', monospace;
+        font-size: fluid(24px, 30px);
+        font-weight: $font-weight-regular;
+        line-height: 1;
+        @include media-up($breakpoint-lg) {
+            position: absolute;
+            top: 0;
+            left: 0;
+        }
+    }
+    &__title {
+        margin-block: 35px 30px;
+        @include media-up($breakpoint-lg) {
+            margin-top: calc(var(--step-number-height) + 4px);
+            &--inset {
+                margin-inline-start: 23px;
+            }
+        }
+    }
+    &__content {
+        margin-top: 30px;
+        font-size: fluid($font-size-body-mobile, $font-size-body-desktop);
+        line-height: $line-height-normal;
+        font-weight: $font-weight-regular;
+        p+p {
+            margin-top: 18px;
+        }
+        @include media-up($breakpoint-lg) {
+            margin-top: calc(var(--step-number-height) + 4px);
+            max-width: 510px;
+            line-height: $line-height-relaxed;
+            font-weight: $font-weight-medium;
+        }
+    }
+    &__button {
+        $mobile-width: 325.95px;
+        $desktop-width: 230px;
+        @include button.primary;
+        display: block;
+        max-width: calc(#{$mobile-width + $desktop-width} - #{fluid($desktop-width, $mobile-width, $design-mobile, $breakpoint-lg)});
+        margin-top: 70px;
+        padding: 20px 28px;
+        @include media-up($breakpoint-lg) {
+            display: inline-block;
+            margin-top: 35px;
+        }
+    }
+}

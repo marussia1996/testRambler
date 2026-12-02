@@ -1,0 +1,85 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+@use '../components/button';
+.intro {
+    background-color: $color-white;
+    color: $color-black;
+    overflow: clip;
+    &__inner {
+        display: grid;
+        row-gap: fluid(42px, 58px);
+        padding-block: 48px 56px;
+        @include media-up($breakpoint-lg) {
+            grid-template-columns: minmax(0, 56fr) minmax(0, 44fr);
+            grid-template-rows: auto 1fr;
+            column-gap: 31px;
+            align-items: start;
+            padding-left: fluid(80px, 190px, $breakpoint-lg, $design-desktop);
+        }
+    }
+    &__content {
+        font-size: fluid($font-size-body-mobile, $font-size-subtitle-desktop);
+        line-height: $line-height-normal;
+        font-weight: $font-weight-regular;
+        @include media-up($breakpoint-lg) {
+            font-weight: $font-weight-medium;
+        }
+    }
+    &__text+&__text {
+        margin-top: 16px;
+    }
+    &__button {
+        @include button.primary;
+        position: relative;
+        z-index: 1;
+        max-width: fluid(335px, 465px);
+        margin-top: 40px;
+        padding: 22px 28px 23px 25px;
+        @include media-up($breakpoint-lg) {
+            grid-column: 1;
+            grid-row: 2;
+            margin-top: 0;
+        }
+    }
+    &__aside {
+        position: relative;
+        @include media-up($breakpoint-lg) {
+            grid-column: 2;
+            grid-row: 1 / span 2;
+        }
+    }
+    &__footnote {
+        position: relative;
+        z-index: 1;
+        max-width: fluid(322px, 326px);
+        padding: fluid(21px, 46.5px) calc(31px + 27.8px - #{fluid(27.8px, 31px)}) fluid(23px, 43px) calc(51px + 27.8px - #{fluid(27.8px, 51px)});
+        border: 2px solid $color-blue;
+        border-radius: 40px;
+        background-color: $color-white;
+        box-shadow: 15px 15px $color-blue;
+        color: $color-blue;
+        font-size: calc($font-foonote-mobile + $font-size-body-desktop - #{fluid($font-size-body-desktop,$font-foonote-mobile)});
+        font-weight: $font-weight-semibold;
+        line-height: $line-height-normal;
+        @include media-up($breakpoint-lg) {
+            margin-top: 11px;
+            margin-inline-start: 59px;
+        }
+    }
+    &__decoration {
+        position: absolute;
+        top: calc(100% - 110px);
+        left: 50%;
+        width: max(100%, 520px);
+        aspect-ratio: 519.7 / 331.08;
+        transform: translateX(-50%);
+        background: url('../../assets/images/Desktop/lines-blue.svg') center / contain no-repeat;
+        @include media-up($breakpoint-lg) {
+            position: static;
+            width: 100%;
+            margin-top: 40px;
+            transform: none;
+        }
+    }
+}

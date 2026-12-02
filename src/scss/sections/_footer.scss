@@ -1,0 +1,21 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+.footer {
+    background-color: $color-black;
+    min-height: fluid(158px, 311px, $breakpoint-md, $breakpoint-lg);
+    &__inner {
+        display: flex;
+        flex-direction: row;
+        justify-content: flex-start;
+        gap: 70px;
+        padding-top: fluid(48px, 54px, $breakpoint-md, $breakpoint-lg);
+        @include media-up($breakpoint-lg) {
+            justify-content: flex-end;
+        }
+    }
+    &__image {
+        max-height: 18px;
+        object-fit: contain;
+    }
+}

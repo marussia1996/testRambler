@@ -1,0 +1,50 @@
+// Colors
+$color-blue: #376EFF;
+$color-orange: #FF715E;
+$color-black: #2D3750;
+$color-white: #FFFFFF;
+// Font family
+$font-family: 'Raleway',
+sans-serif;
+// Font weights
+$font-weight-regular: 400;
+$font-weight-medium: 500;
+$font-weight-semibold: 600;
+$font-weight-bold: 700;
+$font-weight-extra-bold: 800;
+// Font sizes — mobile
+$font-size-h1-mobile: 32px;
+$font-size-h2-mobile: 32px;
+$font-size-subtitle-mobile: 22px;
+$font-size-body-mobile: 17px;
+$font-foonote-mobile: 21px;
+// Font sizes — desktop
+$font-size-h1-desktop: 70px;
+$font-size-h2-desktop: 45px;
+$font-size-subtitle-desktop: 26px;
+$font-size-body-desktop: 18px;
+// Fixed font sizes
+$font-size-h3: 30px;
+$font-size-button: 18px;
+// Line heights
+$line-height-tight: 1;
+$line-height-heading: 1.22;
+$line-height-normal: 1.53;
+$line-height-relaxed: 1.61;
+// Letter spacing
+$letter-spacing-button: 0.04em;
+// Layout
+$design-mobile: 375px;
+$design-desktop: 1440px;
+$container-max-width: 1920px;
+$container-padding-mobile: 20px;
+$container-padding-desktop: 80px;
+// Breakpoints
+$breakpoint-sm: 375px;
+$breakpoint-md: 630px;
+$breakpoint-lg: 1024px;
+$breakpoint-xl: 1440px;
+$breakpoint-xxl: 1920px;
+// Animation
+$transition-duration: 300ms;
+$transition-timing: ease-in-out;

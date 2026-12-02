@@ -1,0 +1,40 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+body {
+    font-family: $font-family;
+}
+
+h1,
+h2,
+h3 {
+    font-weight: $font-weight-bold;
+    text-transform: uppercase;
+}
+
+h1 {
+    font-size: fluid( $font-size-h1-mobile, $font-size-h1-desktop);
+    line-height: $line-height-tight;
+}
+
+h2 {
+    font-size: fluid( $font-size-h2-mobile, $font-size-h2-desktop);
+    line-height: $line-height-tight;
+    @include media-up($breakpoint-lg) {
+        line-height: $line-height-heading;
+    }
+}
+
+h3 {
+    font-size: $font-size-h3;
+    line-height: $line-height-heading;
+}
+
+.subtitle {
+    font-size: fluid( $font-size-subtitle-mobile, $font-size-subtitle-desktop);
+    font-weight: $font-weight-semibold;
+    line-height: $line-height-normal;
+    @include media-up($breakpoint-lg) {
+        font-weight: $font-weight-medium;
+    }
+}

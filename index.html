@@ -1,0 +1,218 @@
+<!DOCTYPE html>
+<html lang="ru">
+
+<head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+
+    <title>Все об онлайн-голосовании в Москве</title>
+</head>
+
+<body>
+    <!-- Header -->
+    <header class="header">
+        <div class="container header__inner">
+
+            <a class="header__logo hover-lift" href="./">
+                <img src="/src/assets/icons/logo.svg" alt="Газета.Ru" />
+            </a>
+
+            <!-- Navigation -->
+            <nav class="header__nav" id="navigation" aria-label="Навигация по разделам">
+                <div class="header__nav-heading">
+                    <span class="header__nav-arrow" aria-hidden="true">
+      →
+    </span>
+
+                    <span class="header__nav-label">
+      Разделы
+    </span>
+                </div>
+
+                <ol class="header__nav-list">
+                    <li class="header__nav-item">
+                        <a class="header__nav-link" href="#" aria-label="Все о голосовании" aria-current="location">
+        01
+      </a>
+                    </li>
+
+                    <li class="header__nav-item">
+                        <a class="header__nav-link" href="#voting-system" aria-label="Как устроена система электронного голосования">
+        02
+      </a>
+                    </li>
+
+                    <li class="header__nav-item">
+                        <a class="header__nav-link" href="#final-section" aria-label="Москва голосует онлайн">
+        03
+      </a>
+                    </li>
+                </ol>
+            </nav>
+
+            <!-- Mobile menu button -->
+            <button class="header__menu-button hover-lift" type="button" aria-label="Открыть меню" aria-expanded="false" aria-controls="mobile-menu" aria-haspopup="dialog">
+                <img src="/src/assets/icons/burger.svg" alt="" width="20" height="14" />
+            </button>
+
+        </div>
+    </header>
+
+    <dialog class="menu" id="mobile-menu" aria-label="Меню">
+        <div class="menu__header">
+            <a class="menu__logo hover-lift" href="#">
+                <img src="/src/assets/icons/logo.svg" alt="Газета.Ru — в начало" width="69" height="8" />
+            </a>
+            <button class="menu__close hover-lift" type="button" aria-label="Закрыть меню" autofocus>
+                <img src="/src/assets/icons/cross.svg" alt="" width="17" height="16" />
+            </button>
+        </div>
+        <nav aria-label="Навигация по странице">
+            <ol class="menu__list" role="list">
+                <li><a class="menu__link " href="#"><span class="menu__number" aria-hidden="true">01</span>В начало</a></li>
+                <li><a class="menu__link " href="#voting-system"><span class="menu__number" aria-hidden="true">02</span>Как устроена система электронного голосования</a></li>
+                <li><a class="menu__link " href="#final-section"><span class="menu__number" aria-hidden="true">03</span>Москва голосует онлайн</a></li>
+            </ol>
+        </nav>
+    </dialog>
+
+    <main class="main">
+
+        <!-- Hero -->
+        <section class="hero" id="hero">
+            <div class="container hero__inner">
+                <h1 class="hero__title">
+                    Все об&nbsp;онлайн-голосовании в&nbsp;Москве
+                </h1>
+
+                <div class="hero__decoration" aria-hidden="true"></div>
+
+                <picture class="hero__picture">
+                    <source media="(min-width: 630px)" srcset="/src/assets/images/Desktop/Illustration-Head.svg" />
+
+                    <img class="hero__image" src="/src/assets/images/Portrait/Illustration-Head-Portrait.svg" alt="Компьютер с онлайн-голосованием" />
+                </picture>
+            </div>
+        </section>
+
+        <!-- Intro -->
+        <section class="intro" id="intro">
+            <div class="container intro__inner">
+                <div class="intro__content" data-reveal>
+                    <p class="intro__text">С&nbsp;17&nbsp;по&nbsp;19&nbsp;сентября пройдут всероссийские выборы в&nbsp;Госдуму. Кроме того, жители нескольких районов столицы будут голосовать за&nbsp;депутатов Мосгордумы и&nbsp;муниципальных советов. На&nbsp;всех выборах москвичи
+                        смогут проголосовать онлайн. Эта опция доступна жителям столицы старше 18&nbsp;лет с&nbsp;полной учетной записью на&nbsp;mos.ru. Регистрация для участия в&nbsp;электронном голосовании уже началась и&nbsp;будет продолжаться до&nbsp;23:59
+                        13&nbsp;сентября, само голосование пройдет с&nbsp;08:00 17&nbsp;сентября до&nbsp;20:00 19&nbsp;сентября.</p>
+                    <p class="intro__text">Рассказываем, с&nbsp;какими технологиями встретятся избиратели на&nbsp;этих выборах.</p>
+                </div>
+                <div class="intro__aside" data-reveal>
+                    <p class="intro__footnote ">Безопасность электронного голосования и&nbsp;анонимность избирателей обеспечиваются сразу несколькими технологиями. Среди них блокчейн, шифрование и&nbsp;анонимайзер.</p>
+                    <div class="intro__decoration" aria-hidden="true"></div>
+                </div>
+                <a class="intro__button hover-lift" href="#registration" data-reveal>Записаться&nbsp;на онлайн-голосование</a>
+            </div>
+        </section>
+
+        <!-- Voting system -->
+        <section class="voting-system" id="voting-system">
+            <div class="container voting-system__inner">
+                <picture class="voting-system__picture" data-reveal>
+                    <img class="voting-system__image" src="/src/assets/images/Desktop/ILLUSTRATION-2.svg" alt="Телефон с онлайн-голосованием" />
+                </picture>
+                <div class="voting-system__content" data-reveal>
+                    <h2 class="voting-system__title">
+                        Как устроена система электронного голосования
+                    </h2>
+                    <p class="voting-system__text subtitle">Давайте рассмотрим по&nbsp;шагам, как устроена в&nbsp;Москве процедура электронного голосования, что происходит с&nbsp;нашими личными данными и&nbsp;результатом голосования.</p>
+                    <div class="voting-system__decoration" aria-hidden="true"></div>
+                </div>
+
+
+            </div>
+        </section>
+
+        <!-- Voting steps -->
+        <section class="voting-steps">
+            <div class="container voting-steps__inner">
+
+                <ol class="voting-steps__list">
+
+                    <li class="step" id="registration" data-reveal>
+                        <div class="step__visual">
+                            <span class="step__number" aria-hidden="true">01</span>
+                            <h3 class="step__title step__title--inset">Регистрация</h3>
+                            <picture>
+                                <source media="(min-width: 1024px)" srcset="/src/assets/images/Desktop/Illustration-login-form.svg" />
+                                <img class="step__image" src="/src/assets/images/Portrait/Illustration-login-form-Portrait.svg" alt="Форма логина" />
+                            </picture>
+                        </div>
+                        <div class="step__content">
+                            <p>Чтобы отправить заявление на&nbsp;участие в&nbsp;онлайн-голосовании, пользователь должен подтвердить личность при помощи кода из&nbsp;СМС. Он&nbsp;придет на&nbsp;номер телефона, указанный в&nbsp;личном кабинете на&nbsp;mos.ru.
+                                Кроме того, о&nbsp;начале записи на&nbsp;электронное голосование, его старте и&nbsp;окончании можно будет узнать из&nbsp;уведомлений в&nbsp;личном кабинете на&nbsp;mos.ru и&nbsp;писем, которые придут на&nbsp;указанную в&nbsp;нем
+                                электронную почту. Такая процедура идентификации хорошо знакома каждому, кто хоть раз пользовался онлайн-приложениями банков или регистрировался в&nbsp;интернет-магазинах.</p>
+                        </div>
+                    </li>
+
+                    <li class="step" id="voting" data-reveal>
+                        <div class="step__visual">
+                            <span class="step__number" aria-hidden="true">02</span>
+                            <h3 class="step__title">Как приступить к&nbsp;голосованию</h3>
+                            <img class="step__image" src="/src/assets/images/Desktop/Illustration-calendar.svg" alt="Календарь" />
+                        </div>
+                        <div class="step__content">
+                            <p>В&nbsp;дни голосования: 17–19 сентября 2021 года избиратель сможет попасть на&nbsp;страницу электронного голосования любым удобным для него способом: выбрав услугу в&nbsp;каталоге на&nbsp;mos.ru, кликнув на&nbsp;специальные
+                                баннеры, размещенные на&nbsp;mos.ru (в&nbsp;том числе в&nbsp;личном кабинете), перейдя по&nbsp;ссылке из&nbsp;СМС, электронной почты или уведомлений в&nbsp;личном кабинете.</p>
+                            <p>Голосование будет доступно на&nbsp;mos.ru с&nbsp;8:00 17&nbsp;сентября до&nbsp;20:00 19&nbsp;сентября.</p>
+                            <a class="step__button hover-lift" href="#ballot">Узнать больше</a>
+                        </div>
+                    </li>
+
+                    <li class="step" id="ballot" data-reveal>
+                        <div class="step__visual">
+                            <span class="step__number" aria-hidden="true">03</span>
+                            <h3 class="step__title step__title--inset">Как открыть бюллетень</h3>
+                            <img class="step__image" src="/src/assets/images/Desktop/Illustration-silhouette.svg" alt="Неизвестный человек" />
+                        </div>
+                        <div class="step__content">
+                            <p>Получить электронный бланк для голосования можно по&nbsp;коду из&nbsp;СМС. Как только вы&nbsp;получаете бюллетень, ваше имя перестает существовать для системы.</p>
+                            <p>Это происходит благодаря специальной программе-анонимайзеру. Теперь ни&nbsp;администраторам системы, ни&nbsp;наблюдателям не&nbsp;видно, кто и&nbsp;как голосует. В&nbsp;бюллетене нет ни&nbsp;персональных данных, ни&nbsp;порядкового
+                                номера, и&nbsp;в&nbsp;этом смысле его можно сравнить с&nbsp;обезличенным бланком ЕГЭ.</p>
+                            <p>Электронный бюллетень нигде не&nbsp;хранится и&nbsp;существует только на&nbsp;экране избирателя.</p>
+                        </div>
+                    </li>
+
+                </ol>
+
+            </div>
+        </section>
+
+        <!-- Final section -->
+        <section class="final-section" id="final-section">
+            <div class="container final-section__inner">
+                <picture class="final-section__picture" data-reveal>
+                    <img class="final-section__image" src="/src/assets/images/Desktop/ILLUSTRATION-3.svg" alt="Гражданин голосующий онлайн" />
+                </picture>
+                <div class="final-section__content" data-reveal>
+                    <h2 class="final-section__title">
+                        Москва голосует онлайн
+                    </h2>
+                    <p class="final-section__text subtitle">Электронное голосование проводится уже в&nbsp;четвертый раз. Впервые оно было организовано в&nbsp;2019 году на&nbsp;выборах в&nbsp;Московскую городскую Думу. Безопасность и&nbsp;прозрачность также основывалась на&nbsp;технологии блокчейн,
+                        а&nbsp;тайна и&nbsp;анонимность голосования обеспечивались при помощи специальных алгоритмов и&nbsp;шифрования.</p>
+                    <div class="final-section__decoration" aria-hidden="true"></div>
+                </div>
+            </div>
+        </section>
+
+    </main>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container footer__inner">
+            <a class="footer__link hover-lift" href="https://vk.ru/" target="_blank"><img class="footer__image" src="src/assets/icons/social/VK.svg" alt="Эмблема VK"></a>
+            <a class="footer__link hover-lift" href="https://x.com/" target="_blank"><img class="footer__image" src="src/assets/icons/social/twitter.svg" alt="Эмблема Twitter"></a>
+        </div>
+    </footer>
+
+    <script type="module" src="/src/js/main.js"></script>
+</body>
+
+</html>

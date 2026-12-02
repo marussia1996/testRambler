@@ -1,0 +1,83 @@
+@use 'sass:math';
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+.hero {
+    $decoration-desktop-min-width: 350px;
+    $decoration-tablet-width: fluid(250px, $decoration-desktop-min-width, $breakpoint-md, $breakpoint-lg);
+    $decoration-desktop-width: fluid($decoration-desktop-min-width, 441.37px, $breakpoint-lg, $design-desktop);
+    $decoration-aspect-ratio: math.div(441.37, 271.58);
+    $decoration-desktop-height: calc(#{$decoration-desktop-width} / #{$decoration-aspect-ratio});
+    $decoration-bottom: 55.46px;
+    background-color: $color-blue;
+    color: $color-white;
+    &__inner {
+        @include media-up($breakpoint-md) {
+            position: relative;
+            min-height: fluid(350px, 480px, $breakpoint-md, $breakpoint-lg);
+            padding-bottom: 32px;
+        }
+        @include media-up($breakpoint-lg) {
+            min-height: fluid(560px, 858px, $breakpoint-lg, $design-desktop);
+            padding-bottom: calc(#{$decoration-desktop-height} + #{$decoration-bottom} + 24px);
+        }
+    }
+    &__title {
+        padding-top: 57px;
+        @include media-up($breakpoint-md) {
+            position: relative;
+            z-index: 2;
+            max-width: 45%;
+            padding-top: fluid(180px, 237px, $breakpoint-md, $breakpoint-lg);
+        }
+        @include media-up($breakpoint-lg) {
+            max-width: fluid(460px, 670px, $breakpoint-lg, $design-desktop);
+            padding-top: fluid(55px, 220px, $breakpoint-lg, $design-desktop);
+        }
+        @include media-up($breakpoint-xl) {
+            max-width: fluid(670px, 1100px, $design-desktop, $container-max-width);
+        }
+    }
+    &__picture {
+        display: block;
+        margin-inline: calc(-1 * #{fluid($container-padding-mobile, $container-padding-desktop)});
+        @include media-up($breakpoint-md) {
+            position: absolute;
+            inset: 0 0 0 35%;
+            z-index: 1;
+            margin-inline: 0;
+        }
+        @include media-up($breakpoint-lg) {
+            inset: 0;
+        }
+    }
+    &__image {
+        width: 100%;
+        @include media-up($breakpoint-md) {
+            height: 100%;
+            object-fit: contain;
+            object-position: right top;
+        }
+        @include media-up($breakpoint-lg) {
+            object-position: right center;
+        }
+    }
+    &__decoration {
+        display: none;
+        @include media-up($breakpoint-md) {
+            display: block;
+            position: absolute;
+            top: 0;
+            left: 23px;
+            width: $decoration-tablet-width;
+            aspect-ratio: $decoration-aspect-ratio;
+            background: url('../../assets/images/Desktop/lines-white.svg') center / contain no-repeat;
+        }
+        @include media-up($breakpoint-lg) {
+            top: auto;
+            bottom: $decoration-bottom;
+            left: 21px;
+            width: $decoration-desktop-width;
+        }
+    }
+}

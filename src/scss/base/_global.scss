@@ -1,0 +1,19 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/mixins' as *;
+
+@media (prefers-reduced-motion: no-preference) {
+    html {
+        scroll-behavior: smooth;
+    }
+}
+
+body {
+    min-width: $design-mobile;
+    background-color: $color-white;
+    color: $color-black;
+}
+
+:focus-visible {
+    outline: 2px solid $color-blue;
+    outline-offset: 4px;
+}

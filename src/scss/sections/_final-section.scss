@@ -1,0 +1,62 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+@use 'sass:math';
+.final-section {
+    $decoration-aspect-ratio: math.div(313.26, 193.01);
+    background-color: $color-orange;
+    color: $color-white;
+    &__inner {
+        padding-top: 48px;
+        @include media-up($breakpoint-lg) {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            column-gap: 0;
+            padding-top: fluid(72px, 129px, $breakpoint-lg, $design-desktop);
+            padding-bottom: fluid(72px, 159px, $breakpoint-lg, $design-desktop);
+        }
+    }
+    &__content {
+        padding-top: fluid(50px, 75px, $design-mobile, $breakpoint-lg);
+        padding-bottom: fluid(58px, 80px, $design-mobile, $breakpoint-lg);
+        @include media-up($breakpoint-lg) {
+            z-index: 2;
+            padding-block: 0;
+        }
+    }
+    &__title {
+        margin-bottom: fluid(7px, 12px);
+        @include media-up($breakpoint-lg) {
+            max-width: 553.82px;
+        }
+    }
+    &__text {
+        @include media-up($breakpoint-lg) {
+            max-width: 519px;
+        }
+    }
+    &__picture {
+        display: flex;
+        @include media-up($breakpoint-md) {
+            position: relative;
+            z-index: 1;
+        }
+        @include media-up($breakpoint-lg) {
+            width: calc(100% + #{fluid(40px, 50px, $breakpoint-lg, $design-desktop)});
+        }
+    }
+    &__image {
+        width: 100%;
+    }
+    &__decoration {
+        display: none;
+        @include media-up($breakpoint-lg) {
+            display: block;
+            margin-top: 24px;
+            margin-inline-start: auto;
+            width: fluid(188px, 311px, $breakpoint-lg, $design-desktop);
+            aspect-ratio: $decoration-aspect-ratio;
+            background: url('../../assets/images/Desktop/lines-white.svg') center / contain no-repeat;
+        }
+    }
+}

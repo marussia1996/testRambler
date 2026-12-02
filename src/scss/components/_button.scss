@@ -1,0 +1,13 @@
+@use '../abstracts/variables' as *;
+@mixin primary {
+    border-radius: 49.5px;
+    background-color: $color-orange;
+    box-shadow: 8px 8px $color-white, 8px 8px 0 2px $color-orange;
+    color: $color-white;
+    font-size: $font-size-button;
+    font-weight: $font-weight-extra-bold;
+    letter-spacing: $letter-spacing-button;
+    line-height: $line-height-normal;
+    text-align: center;
+    text-transform: uppercase;
+}

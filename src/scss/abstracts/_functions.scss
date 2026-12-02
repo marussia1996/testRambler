@@ -1,0 +1,7 @@
+@use 'sass:math';
+@use 'variables' as *;
+@function fluid( $min-size, $max-size, $min-width: $design-mobile, $max-width: $design-desktop) {
+    $slope: math.div( $max-size - $min-size, $max-width - $min-width);
+    $intercept: $min-size - $slope * $min-width;
+    @return clamp( #{$min-size}, #{$intercept} + #{$slope * 100}vw, #{$max-size});
+}

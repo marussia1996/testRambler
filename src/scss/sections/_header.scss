@@ -1,0 +1,109 @@
+@use '../abstracts/variables' as *;
+@use '../abstracts/functions' as *;
+@use '../abstracts/mixins' as *;
+.header {
+    position: sticky;
+    top: 0;
+    z-index: 3;
+    background-color: $color-blue;
+    color: $color-white;
+    padding-block: 30px 17px;
+    &__inner {
+        display: flex;
+        align-items: center;
+        justify-content: space-between;
+        @include media-up($breakpoint-lg) {
+            padding-block: 15px;
+        }
+    }
+    &__logo {
+        flex-shrink: 0;
+        width: fluid(69px, 137px);
+        img {
+            width: 100%;
+            height: fluid(8px, 16px);
+            object-fit: contain;
+        }
+    }
+    &__nav {
+        display: none;
+        @include media-up($breakpoint-lg) {
+            display: flex;
+            align-items: flex-start;
+            gap: 24px;
+        }
+    }
+    &__nav-heading {
+        position: relative;
+        display: flex;
+        align-items: center;
+        min-height: 28px;
+    }
+    &__nav-arrow {
+        font-size: 20px;
+        line-height: 1;
+    }
+    &__nav-label {
+        position: absolute;
+        top: calc(100% + 6px);
+        left: 0;
+        font-size: 12px;
+        font-weight: 600;
+        line-height: 1;
+        letter-spacing: 0.04em;
+        text-transform: uppercase;
+    }
+    &__nav-list {
+        position: relative;
+        display: flex;
+        align-items: center;
+        gap: 52px;
+        list-style: none;
+        // Соединительная линия
+        &::before {
+            content: '';
+            position: absolute;
+            top: 50%;
+            left: 14px;
+            right: 14px;
+            height: 1px;
+            background-color: currentColor;
+        }
+    }
+    &__nav-item {
+        position: relative;
+    }
+    &__nav-link {
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        width: 28px;
+        height: 28px;
+        border: 1px solid $color-white;
+        border-radius: 50%;
+        background-color: $color-blue;
+        font-family: 'Roboto Mono', monospace;
+        font-size: 14px;
+        font-weight: 400;
+        line-height: 1;
+        transition: background-color $transition-duration, color $transition-duration;
+        &[aria-current='location'] {
+            background-color: $color-white;
+            color: $color-blue;
+        }
+        @media (hover: hover) {
+            &:hover {
+                background-color: $color-white;
+                color: $color-blue;
+            }
+        }
+    }
+    &__menu-button {
+        padding: 0;
+        border: 0;
+        background: transparent;
+        @include media-up($breakpoint-lg) {
+            display: none;
+        }
+    }
+}
